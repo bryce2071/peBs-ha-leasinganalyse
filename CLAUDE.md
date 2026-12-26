@@ -1,0 +1,52 @@
+# Hinweise für Claude
+
+## Überblick
+
+Domain `pebs_leasingrechner`, Karten `custom:pebs-leasingrechner-karte` (kompakt) und `custom:pebs-leasing-cockpit`
+(Tabs Übersicht, Kilometer, Prognose, Kosten, Vertrag, Historie).
+
+- Je Leasingvertrag ein Eintrag, also auch fürs nächste Leasing nutzbar.
+- Restlaufzeit, erlaubte und gefahrene Kilometer, Prognose zum Vertragsende, Kosten.
+- Vertragsänderungen (Rate, km/Jahr, Vertragsende, km-Pakete, Einmalzahlungen) und Angebote zum Gegenrechnen.
+- Tachostand aus einem Sensor oder von Hand; Abgleich der Raten mit peBs Kontoauszüge.
+
+## Thema → Datei
+
+Zuerst hier nachsehen und nur die genannten Dateien öffnen. Pfade unter `custom_components/pebs_leasingrechner/`. „Einstieg“ sind Klassen und Funktionen
+zum Suchen mit `grep`. Kommt eine Funktion dazu oder zieht sie um, Überblick und Tabelle mitpflegen.
+
+| Thema | Dateien | Einstieg |
+| --- | --- | --- |
+| Rechenkern: alles zusammen | `rechner.py` | `berechnen` |
+| Vertrag, Änderungen, Kilometerplan | `rechner.py` | `Vertrag`, `Aenderung`, `Plan`, `plan_erstellen` |
+| Prognose und Szenarien | `rechner.py` | `_prognosen`, `_szenarien`, `tempi` |
+| Angebote vergleichen | `rechner.py`, `kern.py` | `angebot_vergleichen`, `angebot_pruefen` |
+| Empfehlungstext | `rechner.py` | `_empfehlung` |
+| Daten für das Cockpit | `rechner.py` | `_cockpit`, `_vertragshistorie`, `_vertragsvergleich` |
+| Abgleich mit dem Konto | `rechner.py`, `kern.py` | `konto_abgleich`, `konto_passt`, `async_konto_laden` |
+| Tachostand, Verlauf aus der Statistik, Neuberechnung | `kern.py` | `LeasingKoordinator`, `async_statistik_laden`, `async_km_setzen` |
+| Entitäten | `sensor.py`, `binary_sensor.py`, `number.py`, `select.py` | `LeasingSensor`, `AngebotSensor`, `NachzahlungDroht`, `KilometerstandManuell`, `PrognoseBasis` |
+| Einrichtung, Änderungen und Angebote eintragen | `config_flow.py` | `async_step_abrechnung`, `async_step_aenderung_neu` |
+| Karten als Dashboard-Ressource anmelden | `__init__.py` | `_ressourcen_pflegen` |
+| Kompakte Karte | `frontend/leasingrechner-karte.js` | `_laufzeit`, `_kennzahlen`, `_diagramm` |
+| Cockpit | `frontend/leasing-cockpit-karte.js` | `_uebersicht`, `_kilometer`, `_prognose`, `_kosten`, `_vertrag`, `_historie` |
+
+Erlaubte Kilometer laufen tagesgenau auf (km pro Jahr / 365,25 je Tag). Neue Rechnungen in `rechner.py` (ohne Home Assistant) mit Test in `tests/test_rechner.py`.
+
+Tests: `python -m pytest -q tests`.
+
+## Versionsnummern und Releases
+
+- Jede Änderung an `custom_components/` bekommt eine neue Versionsnummer `x.y.z`: Fehlerbehebung → z, neue Funktion → y, große Umstellung → x.
+- Die Nummer steht an diesen Stellen und muss überall gleich sein:
+  - `custom_components/pebs_leasingrechner/manifest.json` („version“)
+  - `custom_components/pebs_leasingrechner/const.py` (`VERSION`)
+  - `custom_components/pebs_leasingrechner/frontend/leasingrechner-karte.js` (`KARTE_VERSION`)
+  - `custom_components/pebs_leasingrechner/frontend/leasing-cockpit-karte.js` (`KARTE_VERSION`)
+- Nach dem Push auf `main` legt die Action „Release“ (`.github/workflows/release.yml`) Tag und GitHub-Release mit dieser Nummer an (ohne „v“, z. B. `1.7.1`). Die Commit-Texte seit dem letzten Release werden zu den Release-Notes, die Home Assistant im Update-Dialog zeigt – deshalb als Betreff „x.y.z: Was ist neu“ und darunter kurz auf Deutsch, was sich ändert.
+- Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
+- In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs_leasingrechner_brutal/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach Home Assistant neu starten.
+
+## Öffentliches Repo
+
+- Keine echten Vertragsdaten, Beträge, Kennzeichen oder Namen in Code, Tests, Beispielen oder Commits.
