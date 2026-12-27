@@ -170,3 +170,13 @@ Integration bleibt `erg["konto"]` None und der Abschnitt im Cockpit weg.
   Karte nicht mitzählt.
 - Hier: Leasing-Cockpit – Zahl je Reiter (`claudeJeReiter` über `TABS`, in der Ansicht „alles“ an den Abschnittstiteln), `pebsReiter()` = `this._tab`, `set hass` zeichnet bei `claudeNeu` neu; die Einträge (`<Fahrzeug>:<Bereich>`, z. B. Prognose, Kosten, Angebote, Stände) tragen die Zahl am Knopf „Claude fragen“ (peBs Menü-Zahlen). Leasingrechner-Karte: keine Reiter, Zahl nur am Knopf. Hilfe: Punkt in „Wichtig zu wissen“ beider Karten.
 - Neue Einträge mit „Claude fragen“ bekommen die Zahl ebenso, neue Bereiche die Summe ihrer Einträge.
+
+## Veröffentlichung: Lizenz, Haftungsausschluss, keine echten Daten
+
+Das Repo ist öffentlich. Seit 6.12.2026 gilt (so für alle peBs-Repos festgelegt):
+
+- Lizenz MIT (Datei `LICENSE`). Die README endet mit dem Abschnitt „Haftungsausschluss“ (privates Hobbyprojekt,
+  kostenlos und ohne Gewähr, Nutzung auf eigene Gefahr, darunter eine englische Zeile) – beim Überarbeiten der
+  README stehen lassen.
+- Tests, Beispiele und Kommentare nur mit erfundenen Namen und Orten (z. B. „Musterstadt“): keine echten Namen,
+  Adressen, Koordinaten, Kennzeichen, Vertrags- oder Versichertennummern, Zugangsdaten oder Messwerte.
