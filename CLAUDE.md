@@ -51,6 +51,15 @@ Tests: `python -m pytest -q tests`.
 
 - Keine echten Vertragsdaten, Beträge, Kennzeichen oder Namen in Code, Tests, Beispielen oder Commits.
 
+## Position halten (gemeinsamer Baustein)
+
+- `PebsPosition` ist in allen peBs-Karten gleich (hier in beiden Kartendateien) – Änderungen in allen Karten mitziehen.
+  Eingebunden mit `PebsPosition.anbinden(this.shadowRoot)` direkt nach `attachShadow`: Was angetippt wurde, bleibt beim
+  Neuzeichnen an seiner Stelle. Von selbst rollt die Karte nur über `PebsPosition.zeigen(el)`.
+- `PebsPosition` ab 1.7.1: fängt `wurzel.innerHTML = …` ab und hält die Höhe der Karte, bis die neue `ha-card` ihren
+  Inhalt zeigt (Lit zeichnet erst im nächsten Microtask – vorher rollte die Seite beim Tippen ganz nach oben); beim
+  Tippen gelten zuerst Elemente mit `data-…`/`id`, dann erst Klassen. Gleich in allen peBs-Karten (seit 24.12.2026).
+
 ## Weitere zeigen: Ansicht bleibt stehen (ab 1.7.2)
 
 - Jeder Knopf, der Zeilen nachlädt („Weitere zeigen“, „Alle … zeigen“), bekommt das Attribut `data-pebs-weiter` (bei
