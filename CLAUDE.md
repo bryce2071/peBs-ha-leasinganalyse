@@ -70,6 +70,12 @@ Integration bleibt `erg["konto"]` None und der Abschnitt im Cockpit weg.
   Auffälligkeiten als rote Punkte in der Übersicht. README-Abschnitt „Abgleich mit dem Konto“.
 - Tests `test_konto_*` in `tests/test_rechner.py` nur mit erfundenem Vertrag („Muster Leasing“) – keine echten Buchungen.
 
+## Erklärungen in der Karte
+
+- Jede neue oder geänderte Funktion auch in den zugeklappten Erklärungen der Karte beschreiben – im Leasing-Cockpit „Wichtig zu wissen“ (`_hilfeAllgemein`) und „So funktioniert's“ je Reiter (`_hilfeTab`, Schlüssel `tab:<reiter>`), in der kleinen Leasingrechner-Karte `_hilfeAllgemein` –, damit man sie später nachlesen kann.
+- Die kleine Leasingrechner-Karte zeigt die Erklärungen nur, wenn sie nicht auf `kompakt` steht.
+- Baustein `_hilfe(key, titel, punkte, nachsatz)`: `<details class="pebs-hilfe" data-hilfe="…">`, leere Punkte fallen weg; Aufgeklapptes bleibt beim Neuzeichnen offen (`_hilfeOffen`). Eingebaut am 7.12.2026 (1.3.0).
+
 ## Öffentliches Repo
 
 - Keine echten Vertragsdaten, Beträge, Kennzeichen oder Namen in Code, Tests, Beispielen oder Commits.
