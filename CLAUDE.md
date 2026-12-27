@@ -50,3 +50,8 @@ Tests: `python -m pytest -q tests`.
 ## Öffentliches Repo
 
 - Keine echten Vertragsdaten, Beträge, Kennzeichen oder Namen in Code, Tests, Beispielen oder Commits.
+
+## Weitere zeigen: Ansicht bleibt stehen (ab 1.7.2)
+
+- Jeder Knopf, der Zeilen nachlädt („Weitere zeigen“, „Alle … zeigen“), bekommt das Attribut `data-pebs-weiter` (bei
+  Umschaltern nur zugeklappt). `PebsPosition` hält dann fest, was über dem Knopf steht; die neuen Zeilen wachsen nach unten.
