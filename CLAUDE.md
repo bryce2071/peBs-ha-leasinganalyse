@@ -46,6 +46,46 @@ Tests: `python -m pytest -q tests`.
 - Nach dem Push auf `main` legt die Action „Release“ (`.github/workflows/release.yml`) Tag und GitHub-Release mit dieser Nummer an (ohne „v“, z. B. `1.7.1`). Die Commit-Texte seit dem letzten Release werden zu den Release-Notes, die Home Assistant im Update-Dialog zeigt – deshalb als Betreff „x.y.z: Was ist neu“ und darunter kurz auf Deutsch, was sich ändert.
 - Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
 - In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs_leasingrechner_brutal/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach Home Assistant neu starten.
+- Nie den Zweig `main` über den Marketplace installieren (`download` mit `version: main`): Der Marketplace hält dann das
+  letzte Release für neuer und bietet es als „Update“ an. Am 5.12.2026 wurde so nachts von 1.1.0 (main) auf 1.0.0
+  zurückgestuft, danach fehlte die Cockpit-Karte. Immer erst das Release, dann genau diese Nummer installieren.
+
+## Leasing-Cockpit (ab 1.1.0)
+
+Gebaut am 4./5.12.2026. Wunsch des Nutzers: eine Karte mit allem – Vertragsinfo, Laufzeitdaten, strukturiert, viele
+Diagramme, farbliche Hervorhebungen, Tabellen und Gegenüberstellungen.
+
+- Daten: `rechner._cockpit` → `erg["cockpit"]` (Monate, Kalender- und Vertragsjahre, Prognosen je Basis, Szenarien
+  `SZENARIO_KM_MONAT`, Vertragsvergleich Erstvertrag ↔ heute, Historie, „Budget aufgebraucht am“, Statistik). Alles
+  steckt im Attribut `daten` des Status-Sensors (rund 30 KB), deshalb vom Recorder ausgenommen (`_unrecorded_attributes`).
+- Reiter: Übersicht (Ringe, Kacheln, Soll/Ist/Prognose mit roter bzw. grüner Fläche, Auffälligkeiten), Kilometer (km je
+  Monat bis heute, kumulierte Abweichung, Kalenderjahre, Tempo, Tabellen je Kalenderjahr, Vertragsjahr und Monat),
+  Prognose (Basis per Chip umschalten → `select.select_option`, „Was wäre, wenn du ab jetzt … km pro Monat fährst?“),
+  Kosten (Aufteilung, Monatsraten, Raten kumuliert, Erstvertrag gegen heute), Vertrag (Stammdaten, Laufzeitbalken mit
+  Abschnitten und ursprünglichem Ende, Zeitachse, Angebote), Historie. Optionen `tab` (Start-Reiter) und `alles`.
+- Historie ist ausdrücklich eine Listenansicht: oben der Erstvertrag, darunter jede Vertragsänderung als eigene Zeile
+  mit dem Stand danach; geänderte Werte farbig mit „vorher …“, Kosten pro Monat bei heutigem Tempo und der Unterschied
+  zum Stand davor; Angebote gestrichelt am Ende; darunter „Details je Vertragsstand“. Daten: `_vertragshistorie`
+  (`HISTORIE_FELDER`, `vorher`, `geaendert`).
+- Handy: Diagramme werden in der echten Kartenbreite gezeichnet (`ResizeObserver`), damit die Schrift lesbar bleibt.
+  Unter `SCHMAL` (560 px) werden die Reiter zu 3 × 2 Knöpfen, Spalten mit `nur-breit` fallen weg und die Historie wird
+  zur kompakten Liste (`hliste`) statt Tabelle.
+- Lücken in der Statistik: geschätzte Monate sind schraffiert (`ck-schr-*`). Ein Monat gilt als geschätzt, wenn sein
+  End- oder sein Anfangswert geschätzt ist (`_monate`, `geschaetzt_vorher`).
+- Optisch prüfen: Testdaten aus `tests/test_rechner.py` in eine Testseite, Screenshots mit Playwright bei 900 und 390 px,
+  hell und dunkel; dabei auf `undefined`/`NaN`, überlaufende Elemente und quer scrollende Tabellen achten.
+
+## Karten laden: Dashboard-Ressource (ab 1.1.0)
+
+- Warum: Die Handy-App zeigt nach einer Änderung zuerst die zwischengespeicherte Startseite (Service Worker). Karten,
+  die nur über `frontend.add_extra_js_url` kommen, fehlen dann („Custom element doesn't exist“, so am 5.12.2026 beim
+  Cockpit). Die Ressourcenliste holt jedes Dashboard beim Öffnen frisch.
+- `_ressourcen_pflegen`: je Kartendatei genau eine Lovelace-Ressource `/pebs_leasingrechner_dateien/<datei>?v=<sha1[:10]>`.
+  Die Prüfsumme wird bei jedem Start nachgezogen, von Hand angelegte Einträge mit gleichem Pfad werden übernommen,
+  doppelte gelöscht. Im YAML-Modus der Ressourcen oder bei einem Fehler weiter über `add_extra_js_url` (Warnung im Log).
+- Die Ressourcen bleiben beim Neuladen der Integration; `async_remove_entry` trägt sie aus, wenn der letzte Vertrag
+  gelöscht wird. Muster aus `location_history_card` (`LOVELACE_DATA`, `MODE_STORAGE`), dafür steht `lovelace` in den
+  `dependencies` des Manifests.
 
 ## Abgleich mit dem Konto (ab 1.2.0)
 
