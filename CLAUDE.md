@@ -47,6 +47,29 @@ Tests: `python -m pytest -q tests`.
 - Ohne neue Nummer gibt es kein Release, und der Marketplace in Home Assistant bietet kein Update an; die Action schlägt dann fehl. Tags und Releases nicht von Hand anlegen oder verschieben.
 - In Home Assistant installieren: warten, bis GitHub das Release in der Liste zeigt (`gh api repos/bryce2071/peBs_leasingrechner_brutal/releases --jq '.[0].tag_name'` ergibt `x.y.z`; das dauert manchmal einige Minuten, vorher sieht es der Marketplace nicht), dann im Marketplace `update_information` und `download` für dieses Repo, danach Home Assistant neu starten.
 
+## Abgleich mit dem Konto (ab 1.2.0)
+
+Gebaut am 7.12.2026 (1.2.0–1.2.2): Raten laut Vertrag gegen die Abbuchungen laut peBs Kontoauszüge. Ohne diese
+Integration bleibt `erg["konto"]` None und der Abschnitt im Cockpit weg.
+
+- `kern.async_konto_laden`: holt über `pebs_kontoauszuege.buchungen` alle Buchungen mit dem Suchwort des Leasinggebers
+  (`rechner.konto_suchwort`: erstes aussagekräftiges Wort, z. B. „Arval Deutschland GmbH“ → arval) ab Vertragsbeginn −45
+  Tage, behält nur die, bei denen ein Wort der Gegenpartei mit dem Suchwort beginnt (`konto_passt` – die Suche der
+  Kontoauszüge findet auch „Tar Vala“), dazu `daten` → `kennzahlen` (`von`, `stand`). Neu geladen wird stündlich
+  (`KONTO_ALTER_MINUTEN`), nach dem Ereignis `pebs_kontoauszuege_import`, sobald der Dienst nach einem Start da ist
+  (`EVENT_SERVICE_REGISTERED`), nach einem Fehler in 2 Minuten (`_konto_nochmal`) und mit `neu_berechnen`.
+- `rechner.konto_abgleich`: je Kalendermonat die Rate aus `plan.monatsabrechnung()` gegen die Abbuchungen des Monats.
+  Auffällig erst, wenn sich die Abweichung nicht mit Vor- oder Folgemonat ausgleicht (erster Teilmonat mit dem zweiten
+  abgebucht, Nachberechnung nach einer Ratenänderung → `ausgleich`); Toleranz max(2 €, 3 %). Arten: `doppelt` (gleicher
+  Betrag zweimal im Monat, mit Frist für die SEPA-Rückgabe = zweite Abbuchung + 56 Tage), `fehlt`, `mehr`, `weniger`,
+  `rate` (die letzten mindestens zwei Monate gleich abweichend → ein Hinweis „Vertragsänderung eintragen?“ statt einer
+  Meldung je Monat), `sonstige` (außerhalb der Vertragsmonate), `offen` (laufender Monat, `KONTO_KARENZ_TAGE` = 20).
+  Eine Gutschrift mit dem Betrag einer früheren Abbuchung (bis 90 Tage) hebt diese auf (`erstattet`).
+- Ausgabe `erg["konto"]` und `konto_bezahlt`, `konto_differenz`, `konto_auffaellig`, `konto_stand`; Sensor
+  „Bezahlt laut Konto“; Cockpit: Kosten → „Abgleich mit dem Konto“ (`_konto`, Tabelle der letzten 12 Monate), wichtige
+  Auffälligkeiten als rote Punkte in der Übersicht. README-Abschnitt „Abgleich mit dem Konto“.
+- Tests `test_konto_*` in `tests/test_rechner.py` nur mit erfundenem Vertrag („Muster Leasing“) – keine echten Buchungen.
+
 ## Öffentliches Repo
 
 - Keine echten Vertragsdaten, Beträge, Kennzeichen oder Namen in Code, Tests, Beispielen oder Commits.
