@@ -10,7 +10,7 @@
  */
 
 const KARTE = "pebs-leasing-cockpit";
-const KARTE_VERSION = "1.9.0";
+const KARTE_VERSION = "1.9.1";
 const TYP = "pebs_leasingrechner";
 const HERKUNFT = "peBs Leasingrechner";
 const TAG_MS = 86400000;
@@ -3465,7 +3465,7 @@ if (!customElements.get(KARTE)) {
     name: "peBs Leasing-Cockpit",
     description: "Alles zum Leasingvertrag: Übersicht, Kilometer, Prognose, Kosten, Vertrag und Historie mit Diagrammen und Tabellen.",
     preview: false,
-    documentationURL: "https://github.com/bryce2071/peBs_leasingrechner_brutal",
+    documentationURL: "https://github.com/bryce2071/peBs-ha-leasinganalyse",
   });
   console.info(
     `%c peBs Leasing-Cockpit %c ${KARTE_VERSION} `,

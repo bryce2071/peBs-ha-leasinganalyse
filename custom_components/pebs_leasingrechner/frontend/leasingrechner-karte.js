@@ -10,7 +10,7 @@
  */
 
 const KARTE = "pebs-leasingrechner-karte";
-const KARTE_VERSION = "1.9.0";
+const KARTE_VERSION = "1.9.1";
 const HERKUNFT = "peBs Leasingrechner";
 const TYP = "pebs_leasingrechner";
 
@@ -2424,7 +2424,7 @@ if (!customElements.get(KARTE)) {
     name: "peBs Leasingrechner",
     description: "Restlaufzeit, erlaubter Kilometerstand, Prognose, Kosten und Angebote eines Leasingvertrags.",
     preview: false,
-    documentationURL: "https://github.com/bryce2071/pebs_leasingrechner_brutal",
+    documentationURL: "https://github.com/bryce2071/peBs-ha-leasinganalyse",
   });
   console.info(`%c peBs Leasingrechner %c ${KARTE_VERSION} `, "background:#1976d2;color:#fff;border-radius:3px 0 0 3px", "background:#555;color:#fff;border-radius:0 3px 3px 0");
 }

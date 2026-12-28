@@ -4,8 +4,8 @@ from __future__ import annotations
 
 DOMAIN = "pebs_leasingrechner"
 NAME = "peBs Leasingrechner"
-VERSION = "1.9.0"
-REPO = "https://github.com/bryce2071/pebs_leasingrechner_brutal"
+VERSION = "1.9.1"
+REPO = "https://github.com/bryce2071/peBs-ha-leasinganalyse"
 
 # Karten (werden von der Integration ausgeliefert und auf allen Dashboards geladen)
 STATIC_URL = "/pebs_leasingrechner_dateien"

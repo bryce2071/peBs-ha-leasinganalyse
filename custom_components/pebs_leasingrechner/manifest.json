@@ -13,10 +13,10 @@
     "http",
     "lovelace"
   ],
-  "documentation": "https://github.com/bryce2071/pebs_leasingrechner_brutal",
+  "documentation": "https://github.com/bryce2071/peBs-ha-leasinganalyse",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/bryce2071/pebs_leasingrechner_brutal/issues",
+  "issue_tracker": "https://github.com/bryce2071/peBs-ha-leasinganalyse/issues",
   "requirements": [],
-  "version": "1.9.0"
+  "version": "1.9.1"
 }

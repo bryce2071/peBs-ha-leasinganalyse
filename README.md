@@ -31,7 +31,7 @@ Wiederverwendbar: Jeder Leasingvertrag ist ein eigener Eintrag. Fürs nächste L
 
 ## Installation
 
-1. Marketplace (HACS) → ⋮ → Benutzerdefinierte Repositories → `https://github.com/bryce2071/pebs_leasingrechner_brutal`, Typ *Integration*.
+1. Marketplace (HACS) → ⋮ → Benutzerdefinierte Repositories → `https://github.com/bryce2071/peBs-ha-leasinganalyse`, Typ *Integration*.
 2. **peBs Leasingrechner** herunterladen, Home Assistant neu starten.
 3. Einstellungen → Geräte & Dienste → Integration hinzufügen → **peBs Leasingrechner**.
 
