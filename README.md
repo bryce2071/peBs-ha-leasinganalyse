@@ -85,7 +85,7 @@ blenden Nebenspalten aus und die Historie wird zur kompakten Liste.
 
 ## Abgleich mit dem Konto
 
-Ist die Integration [peBs Kontoauszüge](https://github.com/bryce2071/peBs-kontoauszuege) installiert, holt der
+Ist die Integration [peBs Kontoauszüge](https://github.com/bryce2071/peBs-ha-kontoauszuege) installiert, holt der
 Leasingrechner stündlich (und nach jedem neuen Kontoauszug) die Abbuchungen des Leasinggebers – gesucht wird mit dem
 ersten Wort des Leasinggebers aus den Vertragsdaten („Nordlicht Autoleasing GmbH“ → „nordlicht“) – und vergleicht sie Monat für
 Monat mit den Raten laut Vertrag:
